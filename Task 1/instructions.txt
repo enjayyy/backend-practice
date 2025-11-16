@@ -1,0 +1,26 @@
+Task 1 — “Hello Server” (Very Easy)
+
+Goal: Start a simple Express server and verify it responds.
+Why: Confirms your environment (Node/npm) and explains the app.listen() request flow.
+Estimated time: 10–15 minutes
+
+What to build
+
+index.js with Express that responds GET / → Hello from backend.
+
+Postman test
+
+GET http://localhost:5000/ → expect 200 OK and Hello from backend body.
+
+Deliverables
+
+index.js
+
+package.json script "start": "node index.js" and dev "dev": "nodemon index.js"
+
+SETUP
+- Initialize project: npm init -y (adds the package.json file)
+- Install Express package:  npm install express
+- create the server.js file (main project server for this task)
+
+-script: npm install --save-dev nodemon
