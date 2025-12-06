@@ -1,0 +1,33 @@
+Task 4 — Dynamic Profile Endpoint (Imported task) — Consume External API (Intermediate)
+
+Goal: Build /profile endpoint that returns your static profile + a dynamic cat fact fetched from a public API (or any 3rd-party).
+Why: Practises outbound HTTP calls (fetching external APIs), formatting JSON responses, error handling & async/await in routes. This is the task you asked to add — placed here at intermediate level.
+
+What to build
+
+GET /profile:
+
+returns: { name: "YourName", bio: "...", catFact: "<from third-party>" }
+
+Use node-fetch or built-in fetch (Node >=18) to call e.g. https://catfact.ninja/fact (or another cat fact endpoint).
+
+Handle errors from external API gracefully (respond with fallback catFact: "unavailable").
+
+Postman test
+
+GET /profile → expect JSON with name, bio, and catFact.
+
+Frontend prompt (paste into LLM to generate a minimal test page)
+
+Generate a single-file index.html (no frameworks) that fetches 
+GET /profile on load and displays the returned JSON 
+in a readable format. Use fetch and show errors gracefully.
+ Please include thorough inline comments explaining each line 
+and why Content-Type headers are not needed for GET, how the fetch promise works, 
+and how to parse JSON. Keep the UI plain and the JS short so a beginner can follow.
+
+Deliverables
+
+Express route /profile
+
+Error-handling block with try/catch and res.status(502) if external API fails

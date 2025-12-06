@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <title>Profile Test Page</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 600px;
+            margin: 40px auto;
+            line-height: 1.6;
+        }
+        #output {
+            background: #f4f4f4;
+            padding: 20px;
+            border-radius: 6px;
+            white-space: pre-wrap; /* Keeps JSON formatting readable */
+        }
+    </style>
+</head>
+
+<body>
+    <h1>Profile Test Page</h1>
+
+    <p>This page will automatically call <code>/profile</code> and show the result below:</p>
+
+    <div id="output">Loading...</div>
+
+    <script>
+        // We run our code as soon as the page loads
+        window.onload = async () => {
+            const outputBox = document.getElementById("output");
+
+            try {
+                /**
+                 * We call GET /profile
+                 * - No body is being sent.
+                 * - GET requests do not need a "Content-Type" header because
+                 *   that header tells the server what format *we are sending*.
+                 *   Since we are not sending anything in a GET request,
+                 *   Content-Type is unnecessary.
+                 */
+                const response = await fetch("/profile");
+
+                /**
+                 * fetch() returns a Promise.
+                 * A Promise means:
+                 *   - The browser starts the request
+                 *   - We "await" it until it's finished
+                 * If the server responds successfully, "response" now contains
+                 * status codes, headers, and raw response data.
+                 */
+
+                if (!response.ok) {
+                    // If server returned an error, we show it nicely
+                    outputBox.textContent = `Server Error: ${response.status}`;
+                    return;
+                }
+
+                /**
+                 * We now convert raw response data into JSON using .json()
+                 * This is also asynchronous because the browser needs to read
+                 * the incoming bytes and decode them into JavaScript objects.
+                 */
+                const data = await response.json();
+
+                // Display the JSON in readable format
+                outputBox.textContent = JSON.stringify(data, null, 2);
+            } catch (error) {
+                // If fetch() fails (e.g. server down), this catch block runs
+                outputBox.textContent = "Network error: Could not reach server.";
+            }
+        };
+    </script>
+</body>
+</html>

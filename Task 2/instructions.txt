@@ -1,0 +1,20 @@
+Task 2 —  (Easy)
+
+Goal: Create POST /echo that returns JSON you send.
+Why: Teaches middleware express.json() and req.body.
+
+What to build
+
+Add app.use(express.json()).
+
+POST /echo reads req.body and responds with { received: req.body }.
+
+Postman test
+
+POST JSON {"name":"nana","age":24} with header Content-Type: application/json.
+
+Expect response {"received":{"name":"nana","age":24}}.
+
+Deliverables
+
+index.js showing middleware order and a short README note: “express.json must be before routes”.

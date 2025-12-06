@@ -1,0 +1,32 @@
+Task 3 — Simple In-Memory CRUD for Todos (Easy → Low Intermediate)
+
+Goal: Implement basic CRUD for todos in memory.
+Why: Learn HTTP methods, route parameters, status codes, and basic validation.
+
+What to build
+
+Routes under /todos:
+
+GET /todos → return list
+
+POST /todos → create { id, task, completed:false }
+
+PUT /todos/:id → update task or completed
+
+DELETE /todos/:id → remove
+
+Keep a simple array let todos = []
+
+Postman tests
+
+POST /todos body {"task":"learn node"}
+
+GET /todos
+
+PUT /todos/1 body {"completed":true}
+
+DELETE /todos/1
+
+Deliverables
+
+todosRoutes.js using express.Router() and mounted with app.use('/todos', todosRoutes).
